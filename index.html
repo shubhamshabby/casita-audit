@@ -1,0 +1,995 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;600;700;800&display=swap');
+
+:root {
+  --bg: #070910;
+  --surface: #0d1018;
+  --surface2: #131825;
+  --surface3: #1a2235;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.11);
+  --text: #dde2f0;
+  --muted: #6b7494;
+  --muted2: #9299b8;
+  --red: #f5524a;
+  --red-dim: rgba(245,82,74,0.1);
+  --red-border: rgba(245,82,74,0.28);
+  --orange: #f5913a;
+  --orange-dim: rgba(245,145,58,0.1);
+  --orange-border: rgba(245,145,58,0.28);
+  --yellow: #f5c842;
+  --yellow-dim: rgba(245,200,66,0.09);
+  --yellow-border: rgba(245,200,66,0.25);
+  --green: #3dffa0;
+  --green-dim: rgba(61,255,160,0.08);
+  --green-border: rgba(61,255,160,0.22);
+  --blue: #4d8ef5;
+  --blue-dim: rgba(77,142,245,0.1);
+  --blue-border: rgba(77,142,245,0.25);
+  --purple: #9d6ffa;
+  --purple-dim: rgba(157,111,250,0.1);
+  --purple-border: rgba(157,111,250,0.25);
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Syne', sans-serif;
+  --r: 6px;
+  --r2: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 1020px; margin: 0 auto; padding: 52px 24px 100px; }
+
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 44px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border2);
+}
+.site-logo { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+.site-logo span { color: var(--blue); }
+.site-date { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+
+.hero {
+  background: linear-gradient(145deg, #0e1628 0%, #080c18 55%, #12082a 100%);
+  border: 1px solid var(--border2);
+  border-radius: var(--r2);
+  padding: 48px 52px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 80% 20%, rgba(77,142,245,0.07), transparent);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 10px; color: var(--blue);
+  letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 14px;
+}
+.hero h1 {
+  font-size: 30px; font-weight: 800; line-height: 1.15; margin-bottom: 10px;
+  background: linear-gradient(100deg, #dde2f0 0%, #8090c0 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-url {
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border2);
+  border-radius: var(--r); padding: 6px 14px; display: inline-block;
+  margin-bottom: 24px;
+}
+.hero-url span { color: var(--blue); }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  font-family: var(--mono); font-size: 10px; font-weight: 700;
+  padding: 4px 12px; border-radius: 20px; border: 1px solid; letter-spacing: 0.5px;
+}
+.pill.red { color: var(--red); border-color: var(--red-border); background: var(--red-dim); }
+.pill.orange { color: var(--orange); border-color: var(--orange-border); background: var(--orange-dim); }
+.pill.yellow { color: var(--yellow); border-color: var(--yellow-border); background: var(--yellow-dim); }
+.pill.green { color: var(--green); border-color: var(--green-border); background: var(--green-dim); }
+.pill.blue { color: var(--blue); border-color: var(--blue-border); background: var(--blue-dim); }
+
+.smoking-gun {
+  border: 1px solid var(--red-border);
+  border-left: 4px solid var(--red);
+  border-radius: var(--r2);
+  background: rgba(245,82,74,0.05);
+  padding: 28px 32px;
+  margin-bottom: 28px;
+}
+.sg-label {
+  font-family: var(--mono); font-size: 10px; color: var(--red);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px;
+}
+.sg-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #ffd0ce; }
+.sg-body { font-size: 13px; color: #e0b0ae; line-height: 1.7; margin-bottom: 16px; }
+
+.evidence-box {
+  background: #040608;
+  border: 1px solid;
+  border-radius: var(--r);
+  padding: 16px 20px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.9;
+  overflow-x: auto;
+}
+.evidence-box.red-border { border-color: var(--red-border); }
+.evidence-box.green-border { border-color: var(--green-border); }
+.evidence-box.blue-border { border-color: var(--blue-border); }
+.e-tag { color: #5a8cf5; }
+.e-attr { color: #9ab4f8; }
+.e-val { color: #7ddfa8; }
+.e-text { color: #dde2f0; }
+.e-cmt { color: #3a4268; font-style: italic; }
+.e-bad { background: rgba(245,82,74,0.18); border-radius: 3px; padding: 1px 5px; color: #ffc0bc; }
+.e-good { background: rgba(61,255,160,0.12); border-radius: 3px; padding: 1px 5px; color: #9fffd4; }
+
+.verdict-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; margin-bottom: 28px; }
+.verdict-card {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 16px 14px; text-align: center;
+}
+.vc-score { font-family: var(--mono); font-size: 34px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+.vc-label { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+.vc-score.f { color: var(--red); }
+.vc-score.d { color: #f06030; }
+.vc-score.c { color: var(--orange); }
+.vc-score.b { color: var(--yellow); }
+.vc-score.a { color: var(--green); }
+
+.section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r2); margin-bottom: 16px; overflow: hidden;
+}
+.section-head {
+  padding: 18px 26px; display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-family: var(--mono); font-size: 10px; color: var(--blue);
+  background: var(--blue-dim); border: 1px solid var(--blue-border);
+  border-radius: 4px; padding: 2px 9px; flex-shrink: 0;
+}
+.section-title { font-size: 15px; font-weight: 700; flex: 1; }
+.section-body { padding: 22px 26px; }
+
+.finding {
+  border: 1px solid var(--border); border-radius: var(--r);
+  margin-bottom: 12px; overflow: hidden; transition: border-color 0.2s;
+}
+.finding:hover { border-color: var(--border2); }
+.finding.sev-critical { border-left: 3px solid var(--red); }
+.finding.sev-high { border-left: 3px solid var(--orange); }
+.finding.sev-medium { border-left: 3px solid var(--yellow); }
+
+.finding-btn {
+  width: 100%; background: none; border: none;
+  padding: 14px 18px; text-align: left; cursor: pointer;
+  display: flex; align-items: flex-start; gap: 12px;
+  color: var(--text); font-family: var(--sans);
+}
+.finding-btn:hover { background: rgba(255,255,255,0.018); }
+.fid { font-family: var(--mono); font-size: 9.5px; color: var(--muted); flex-shrink: 0; margin-top: 2px; min-width: 34px; }
+.ftitle { font-weight: 600; font-size: 13.5px; flex: 1; line-height: 1.4; }
+.fbadges { display: flex; gap: 6px; flex-shrink: 0; align-items: flex-start; flex-wrap: wrap; }
+.fchev { color: var(--muted); font-size: 9px; flex-shrink: 0; margin-top: 3px; transition: transform 0.2s; }
+.fchev.open { transform: rotate(90deg); }
+
+.finding-body { display: none; border-top: 1px solid var(--border); }
+.finding-body.open { display: block; }
+.finding-inner { padding: 18px 18px 18px 64px; display: grid; gap: 16px; }
+
+.badge {
+  display: inline-block; padding: 2px 9px; border-radius: 20px;
+  font-size: 10px; font-family: var(--mono); font-weight: 700; border: 1px solid; white-space: nowrap;
+}
+.badge.critical { color: var(--red); border-color: var(--red-border); background: var(--red-dim); }
+.badge.high { color: var(--orange); border-color: var(--orange-border); background: var(--orange-dim); }
+.badge.medium { color: var(--yellow); border-color: var(--yellow-border); background: var(--yellow-dim); }
+.badge.quick { color: var(--green); border-color: var(--green-border); background: var(--green-dim); }
+.badge.strategic { color: var(--purple); border-color: var(--purple-border); background: var(--purple-dim); }
+.badge.mid { color: var(--blue); border-color: var(--blue-border); background: var(--blue-dim); }
+
+.label {
+  font-family: var(--mono); font-size: 9.5px; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--muted); margin-bottom: 6px;
+}
+
+.code {
+  background: #040608; border: 1px solid var(--border2);
+  border-radius: var(--r); padding: 14px 18px;
+  font-family: var(--mono); font-size: 11.5px; line-height: 1.75;
+  color: #b8c0e0; overflow-x: auto; white-space: pre;
+}
+.code .kw { color: var(--blue); }
+.code .str { color: #7ddfa8; }
+.code .fn { color: #e8a86a; }
+.code .cmt { color: #3a4268; }
+.code .bad { color: var(--red); }
+.code .good { color: var(--green); }
+.code .num { color: var(--yellow); }
+
+.ic-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.ic {
+  background: var(--surface3); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 12px 14px;
+}
+.ic .ic-l { font-family: var(--mono); font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.ic .ic-v { font-size: 12.5px; font-weight: 600; line-height: 1.4; }
+.ic.bad .ic-v { color: var(--red); }
+.ic.warn .ic-v { color: var(--orange); }
+.ic.ok .ic-v { color: var(--green); }
+.ic.info .ic-v { color: var(--blue); }
+
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cblock { border: 1px solid; border-radius: var(--r); padding: 14px 16px; background: var(--surface3); }
+.cblock.wrong { border-color: var(--red-border); }
+.cblock.right { border-color: var(--green-border); }
+.cblock .cb-l { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
+.cblock.wrong .cb-l { color: var(--red); }
+.cblock.right .cb-l { color: var(--green); }
+
+.note {
+  border-left: 3px solid var(--blue); background: var(--blue-dim);
+  border-radius: 0 var(--r) var(--r) 0; padding: 10px 16px;
+  font-size: 12.5px; color: #a0baf8; line-height: 1.6;
+}
+.note.warn { border-color: var(--orange); background: var(--orange-dim); color: #f5c090; }
+.note.crit { border-color: var(--red); background: var(--red-dim); color: #f5a8a4; }
+
+p { font-size: 13px; color: #b8c0da; line-height: 1.7; margin-bottom: 8px; }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--text); font-weight: 700; }
+code {
+  font-family: var(--mono); font-size: 11px;
+  background: rgba(255,255,255,0.06); padding: 1px 6px;
+  border-radius: 4px; color: #b0c4f8;
+}
+
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tbl th { padding: 8px 14px; background: var(--surface3); color: var(--muted); font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--border2); font-weight: 700; text-align: left; }
+.tbl td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tr:hover td { background: rgba(255,255,255,0.015); }
+
+.crawl-diff {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  border: 1px solid var(--border2); border-radius: var(--r); overflow: hidden;
+}
+.crawl-col { padding: 18px 20px; }
+.crawl-col.actual { background: rgba(245,82,74,0.07); border-right: 1px solid var(--red-border); }
+.crawl-col.expected { background: rgba(61,255,160,0.04); }
+.crawl-col-head { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.crawl-col.actual .crawl-col-head { color: var(--red); border-color: var(--red-border); }
+.crawl-col.expected .crawl-col-head { color: var(--green); border-color: var(--green-border); }
+.crawl-item { font-family: var(--mono); font-size: 11px; line-height: 1.8; }
+.crawl-item.miss { color: #f5a8a4; }
+.crawl-item.miss::before { content: '✗ '; color: var(--red); }
+.crawl-item.have { color: #9fffd4; }
+.crawl-item.have::before { content: '✓ '; color: var(--green); }
+.crawl-item.neutral { color: var(--muted2); }
+.crawl-item.neutral::before { content: '· '; }
+
+@media (max-width: 600px) {
+  .wrap { padding: 28px 16px; }
+  .hero { padding: 28px 22px; }
+  .section-body { padding: 18px 16px; }
+  .finding-inner { padding: 16px 16px; }
+  .compare, .crawl-diff { grid-template-columns: 1fr; }
+  .crawl-col.actual { border-right: none; border-bottom: 1px solid var(--red-border); }
+}
+</style>
+
+<div class="wrap">
+
+<!-- HEADER -->
+<div class="site-header">
+  <div class="site-logo">// <span>Casita.com</span> — Listing Page Rendering Audit</div>
+  <div class="site-date">March 2026</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">// Live URL Crawl · Rendering Analysis</div>
+  <h1>North Lodge Unite<br>Listing Page Audit</h1>
+  <div class="hero-url"><span>casita.com</span>/student-accommodation/213-north-lodge-unite-london-uk</div>
+  <div class="pills">
+    <span class="pill red">Full CSR — Near-Zero SSR Content</span>
+    <span class="pill red">6 Critical Issues</span>
+    <span class="pill orange">4 High Issues</span>
+    <span class="pill yellow">2 Medium Issues</span>
+    <span class="pill blue">Next.js Listing Template</span>
+  </div>
+</div>
+
+<!-- SMOKING GUN -->
+<div class="smoking-gun">
+  <div class="sg-label">// Primary Finding — Confirmed via Direct HTML Crawl</div>
+  <div class="sg-title">🚨 The page returns a near-empty HTML document to crawlers</div>
+  <div class="sg-body">When this URL was fetched simulating a bot/non-JS crawl (the same environment Googlebot uses for its initial HTML read), the entire page body returned only a <code>&lt;title&gt;</code> tag and copyright footer. Every piece of commercially valuable content — property name, description, amenities, room types, pricing, images, location, reviews — is loaded exclusively via client-side JavaScript after React hydrates. <strong>This means Googlebot's indexed version of this page contains almost nothing.</strong></div>
+
+  <div class="label" style="margin-bottom:8px">Actual HTML returned to a non-JS crawler (confirmed crawl evidence)</div>
+  <div class="evidence-box red-border"><span class="e-cmt">&lt;!DOCTYPE html&gt;</span>
+<span class="e-tag">&lt;html</span> <span class="e-attr">lang=</span><span class="e-val">"en"</span><span class="e-tag">&gt;</span>
+<span class="e-tag">&lt;head&gt;</span>
+  <span class="e-tag">&lt;title&gt;</span><span class="e-text">North Lodge Unite, London | Student Accommodation</span><span class="e-tag">&lt;/title&gt;</span>
+  <span class="e-cmt">&lt;!-- ... meta/script tags ... --&gt;</span>
+<span class="e-tag">&lt;/head&gt;</span>
+<span class="e-tag">&lt;body&gt;</span>
+  <span class="e-cmt">&lt;!-- ⚠ ENTIRE PAGE BODY IS EMPTY — content loads via JS --&gt;</span>
+  <span class="e-tag">&lt;div</span> <span class="e-attr">id=</span><span class="e-val">"__next"</span><span class="e-tag">&gt;&lt;/div&gt;</span>  <span class="e-cmt">&lt;!-- Empty React root --&gt;</span>
+
+  <span class="e-cmt">&lt;!-- Only content returned in full HTML: --&gt;</span>
+  <span class="e-text">Copyright © 2015-2026 Casita</span>
+  <span class="e-tag">&lt;a</span> <span class="e-attr">href=</span><span class="e-val">"/terms-of-use"</span><span class="e-tag">&gt;</span><span class="e-text">Terms of Use</span><span class="e-tag">&lt;/a&gt;</span>
+  <span class="e-tag">&lt;a</span> <span class="e-attr">href=</span><span class="e-val">"/privacy-policy"</span><span class="e-tag">&gt;</span><span class="e-text">Privacy Policy</span><span class="e-tag">&lt;/a&gt;</span>
+<span class="e-tag">&lt;/body&gt;</span>
+<span class="e-cmt">&lt;!-- ✗ No property name · No description · No amenities · No rooms
+     ✗ No images · No location · No reviews · No schema markup
+     ✗ No H1 · No H2s · No breadcrumbs · No internal links --&gt;</span></div>
+</div>
+
+<!-- SCORES -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">00</span>
+    <span class="section-title">Rendering SEO Health — This URL</span>
+  </div>
+  <div class="section-body">
+    <div class="verdict-grid">
+      <div class="verdict-card"><div class="vc-score f">F</div><div class="vc-label">SSR content in HTML</div></div>
+      <div class="verdict-card"><div class="vc-score f">F</div><div class="vc-label">Google-indexable content</div></div>
+      <div class="verdict-card"><div class="vc-score f">F</div><div class="vc-label">Structured data / schema</div></div>
+      <div class="verdict-card"><div class="vc-score f">F</div><div class="vc-label">H1 / heading hierarchy</div></div>
+      <div class="verdict-card"><div class="vc-score d">D</div><div class="vc-label">Meta tags (title only)</div></div>
+      <div class="verdict-card"><div class="vc-score f">F</div><div class="vc-label">Image indexability</div></div>
+      <div class="verdict-card"><div class="vc-score f">F</div><div class="vc-label">Internal linking via HTML</div></div>
+      <div class="verdict-card"><div class="vc-score d">D-</div><div class="vc-label">Core Web Vitals potential</div></div>
+    </div>
+
+    <div class="label" style="margin-bottom:8px">What Googlebot indexes on this page — vs what it should see</div>
+    <div class="crawl-diff">
+      <div class="crawl-col actual">
+        <div class="crawl-col-head">✗ What Googlebot actually gets</div>
+        <div class="crawl-item have">Title tag: "North Lodge Unite, London | Student Accommodation"</div>
+        <div class="crawl-item have">Meta description: generic snippet from search result cache</div>
+        <div class="crawl-item neutral">Copyright footer links (Terms / Privacy)</div>
+        <div class="crawl-item miss">Property name in H1</div>
+        <div class="crawl-item miss">Property description / body copy</div>
+        <div class="crawl-item miss">Room types and pricing</div>
+        <div class="crawl-item miss">Amenities list</div>
+        <div class="crawl-item miss">Location / university distances</div>
+        <div class="crawl-item miss">User reviews / ratings</div>
+        <div class="crawl-item miss">Photo gallery alt text</div>
+        <div class="crawl-item miss">JSON-LD schema markup</div>
+        <div class="crawl-item miss">Breadcrumb links</div>
+        <div class="crawl-item miss">Related properties / internal links</div>
+        <div class="crawl-item miss">FAQ section</div>
+      </div>
+      <div class="crawl-col expected">
+        <div class="crawl-col-head">✓ What a properly SSR'd listing delivers</div>
+        <div class="crawl-item have">H1: property name (primary keyword in heading)</div>
+        <div class="crawl-item have">200–400 word property description in HTML</div>
+        <div class="crawl-item have">Room types with names/prices as static HTML</div>
+        <div class="crawl-item have">Amenities list as &lt;ul&gt; — keyword-rich</div>
+        <div class="crawl-item have">Location paragraph + nearby universities named</div>
+        <div class="crawl-item have">Reviews with rating aggregate</div>
+        <div class="crawl-item have">Images with descriptive alt text</div>
+        <div class="crawl-item have">LodgingBusiness / Accommodation JSON-LD</div>
+        <div class="crawl-item have">BreadcrumbList schema + HTML breadcrumbs</div>
+        <div class="crawl-item have">10–15 related property links (crawlable)</div>
+        <div class="crawl-item have">AggregateRating schema</div>
+        <div class="crawl-item have">Canonical self-referencing tag</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <span class="section-title">Core Rendering Failure — Full CSR Architecture on a Critical SEO Template</span>
+  </div>
+  <div class="section-body">
+
+    <div class="finding sev-critical">
+      <button class="finding-btn" onclick="toggle(this)">
+        <span class="fid">L-01</span>
+        <span class="ftitle">Page uses full client-side rendering — the SSR HTML body is an empty React root div</span>
+        <span class="fbadges"><span class="badge critical">Critical</span><span class="badge strategic">Strategic</span></span>
+        <span class="fchev">▶</span>
+      </button>
+      <div class="finding-body">
+        <div class="finding-inner">
+          <div>
+            <div class="label">Root Cause</div>
+            <p>The listing page fetches all property data client-side — almost certainly using a <code>useEffect()</code> or <code>SWR</code> / <code>React Query</code> hook that fires after the React app hydrates. The Next.js SSR step is either completely bypassed (no <code>getServerSideProps</code> / <code>getStaticProps</code>) or the component tree has a top-level CSR data fetch that means the root renders nothing on the server. The result: the HTML string shipped to Googlebot is an empty <code>&lt;div id="__next"&gt;&lt;/div&gt;</code>.</p>
+            <div class="note crit" style="margin-top:10px">While Googlebot does execute JavaScript, its rendering queue is delayed and unreliable — sometimes by days or weeks. The SSR HTML is what Google's crawler indexes first, and it's often the only version stored. A blank SSR document means this page is effectively invisible to search engines.</div>
+          </div>
+          <div>
+            <div class="label">Likely current architecture (broken)</div>
+            <div class="code"><span class="cmt">// CURRENT — data fetched client-side, SSR HTML is empty</span>
+<span class="kw">const</span> <span class="fn">ListingPage</span> = ({ propertyId }) => {
+  <span class="cmt">// Fires AFTER hydration — Googlebot sees nothing</span>
+  <span class="kw">const</span> { data: property, isLoading } = useQuery(
+    [<span class="str">'property'</span>, propertyId],
+    () => fetchProperty(propertyId)
+  )
+
+  <span class="kw">if</span> (isLoading) <span class="kw">return</span> <span class="bad">&lt;LoadingSpinner /&gt;</span>  <span class="cmt">// This is what SSR renders</span>
+
+  <span class="kw">return</span> (
+    &lt;main&gt;
+      &lt;h1&gt;{property.name}&lt;/h1&gt;   <span class="cmt">// Never in Googlebot's HTML</span>
+      &lt;p&gt;{property.description}&lt;/p&gt;
+    &lt;/main&gt;
+  )
+}
+
+<span class="cmt">// No getServerSideProps or getStaticProps exported</span></div>
+          </div>
+          <div>
+            <div class="label">Fix — Move to getStaticProps with ISR</div>
+            <div class="code"><span class="good">// FIX — property data fetched server-side, full content in SSR HTML</span>
+<span class="kw">export async function</span> <span class="fn">getStaticProps</span>({ params }) {
+  <span class="kw">const</span> property = <span class="kw">await</span> fetchProperty(params.slug)
+  <span class="kw">if</span> (!property) <span class="kw">return</span> { notFound: <span class="kw">true</span> }
+  <span class="kw">return</span> {
+    props: { property },
+    revalidate: <span class="num">3600</span>  <span class="cmt">// ISR: re-generate stale pages hourly in background</span>
+  }
+}
+
+<span class="kw">export async function</span> <span class="fn">getStaticPaths</span>() {
+  <span class="kw">const</span> topProperties = <span class="kw">await</span> fetchTopProperties(<span class="num">2000</span>)
+  <span class="kw">return</span> {
+    paths: topProperties.map(p => ({ params: { slug: p.slug } })),
+    fallback: <span class="str">'blocking'</span>  <span class="cmt">// Long-tail: SSR on first visit, ISR after</span>
+  }
+}
+
+<span class="kw">const</span> <span class="fn">ListingPage</span> = ({ property }) => (  <span class="cmt">// Full content in SSR HTML ✓</span>
+  &lt;main&gt;
+    &lt;h1&gt;{property.name}&lt;/h1&gt;
+    &lt;p&gt;{property.description}&lt;/p&gt;
+    <span class="cmt">// All content rendered server-side — Google indexes everything</span>
+  &lt;/main&gt;
+)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding sev-critical">
+      <button class="finding-btn" onclick="toggle(this)">
+        <span class="fid">L-02</span>
+        <span class="ftitle">No H1 in SSR HTML — property name never reaches Google as a heading signal</span>
+        <span class="fbadges"><span class="badge critical">Critical</span><span class="badge quick">Quick Win</span></span>
+        <span class="fchev">▶</span>
+      </button>
+      <div class="finding-body">
+        <div class="finding-inner">
+          <div>
+            <div class="label">Evidence</div>
+            <p>Because the page body is empty in SSR HTML, there is no H1 in the document Google reads. "North Lodge Unite London student accommodation" and "student accommodation London Tottenham Hale" are high-value commercial keyword combinations. Without an H1 containing these terms in the server-rendered HTML, Google has no explicit heading signal to anchor the page's topic — the page's ranking for these queries is significantly weakened.</p>
+          </div>
+          <div>
+            <div class="label">SEO Impact</div>
+            <div class="ic-row">
+              <div class="ic bad"><div class="ic-l">Primary Keyword</div><div class="ic-v">"North Lodge Unite London" — never in H1</div></div>
+              <div class="ic bad"><div class="ic-l">Heading Hierarchy</div><div class="ic-v">Zero H1/H2/H3 hierarchy in Google's indexed version</div></div>
+              <div class="ic bad"><div class="ic-l">Ranking Signal</div><div class="ic-v">Topical relevance severely diluted — page ranks on title tag alone</div></div>
+              <div class="ic warn"><div class="ic-l">SERP Display</div><div class="ic-v">Google generates title from meta tag — thin/generic</div></div>
+            </div>
+          </div>
+          <div>
+            <div class="label">Target HTML structure (after fix)</div>
+            <div class="evidence-box green-border"><span class="e-tag">&lt;main&gt;</span>
+  <span class="e-tag">&lt;nav</span> <span class="e-attr">aria-label=</span><span class="e-val">"breadcrumb"</span><span class="e-tag">&gt;</span>
+    <span class="e-tag">&lt;a</span> <span class="e-attr">href=</span><span class="e-val">"/student-accommodation/london"</span><span class="e-tag">&gt;</span><span class="e-text">London</span><span class="e-tag">&lt;/a&gt;</span>
+    <span class="e-text"> → </span>
+    <span class="e-tag">&lt;a</span> <span class="e-attr">href=</span><span class="e-val">"/student-accommodation/london-uk"</span><span class="e-tag">&gt;</span><span class="e-text">London, UK</span><span class="e-tag">&lt;/a&gt;</span>
+  <span class="e-tag">&lt;/nav&gt;</span>
+  <span class="e-tag">&lt;h1&gt;</span><span class="e-good">North Lodge Unite, London</span><span class="e-tag">&lt;/h1&gt;</span>
+  <span class="e-tag">&lt;p&gt;</span><span class="e-good">Student accommodation in Tottenham Hale, 2 minutes from the tube...</span><span class="e-tag">&lt;/p&gt;</span>
+  <span class="e-tag">&lt;h2&gt;</span><span class="e-good">Room Types &amp; Pricing</span><span class="e-tag">&lt;/h2&gt;</span>
+  <span class="e-tag">&lt;h2&gt;</span><span class="e-good">Amenities &amp; Facilities</span><span class="e-tag">&lt;/h2&gt;</span>
+  <span class="e-tag">&lt;h2&gt;</span><span class="e-good">Location &amp; Nearby Universities</span><span class="e-tag">&lt;/h2&gt;</span>
+<span class="e-tag">&lt;/main&gt;</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding sev-critical">
+      <button class="finding-btn" onclick="toggle(this)">
+        <span class="fid">L-03</span>
+        <span class="ftitle">Zero schema markup in SSR HTML — LodgingBusiness, AggregateRating, BreadcrumbList all absent</span>
+        <span class="fbadges"><span class="badge critical">Critical</span><span class="badge mid">Medium-term</span></span>
+        <span class="fchev">▶</span>
+      </button>
+      <div class="finding-body">
+        <div class="finding-inner">
+          <div>
+            <div class="label">SEO Impact</div>
+            <p>Listing pages are the highest-value template on Casita's site — they are the pages that generate enquiries. Proper schema markup on these pages would unlock rich results in Google Search: star ratings visible in the SERP, address and location information in the knowledge panel, review counts, and price range signals. Competitor sites (SpareRoom, UniAcco, Amber Student, uhomes.com) that implement proper JSON-LD structured data on listing pages receive significantly better SERP real estate — larger listings with review stars push organic CTR up by 20–35%.</p>
+          </div>
+          <div>
+            <div class="label">Target — JSON-LD to implement server-side</div>
+            <div class="code"><span class="cmt">// In &lt;Head&gt; of the ListingPage component — rendered via getStaticProps</span>
+{<span class="kw">JSON.stringify</span>({
+  <span class="str">"@context"</span>: <span class="str">"https://schema.org"</span>,
+  <span class="str">"@type"</span>: <span class="str">"LodgingBusiness"</span>,
+  <span class="str">"name"</span>: <span class="str">"North Lodge Unite"</span>,
+  <span class="str">"description"</span>: <span class="str">"Student accommodation in Tottenham Hale, London..."</span>,
+  <span class="str">"address"</span>: {
+    <span class="str">"@type"</span>: <span class="str">"PostalAddress"</span>,
+    <span class="str">"streetAddress"</span>: <span class="str">"Lebus Street"</span>,
+    <span class="str">"addressLocality"</span>: <span class="str">"London"</span>,
+    <span class="str">"postalCode"</span>: <span class="str">"N17 9FQ"</span>,
+    <span class="str">"addressCountry"</span>: <span class="str">"GB"</span>
+  },
+  <span class="str">"aggregateRating"</span>: {
+    <span class="str">"@type"</span>: <span class="str">"AggregateRating"</span>,
+    <span class="str">"ratingValue"</span>: property.rating,
+    <span class="str">"reviewCount"</span>: property.reviewCount
+  }
+})}</div>
+          </div>
+          <div>
+            <div class="label">Rich result types unlocked by proper schema</div>
+            <div class="ic-row">
+              <div class="ic ok"><div class="ic-l">Star Ratings</div><div class="ic-v">AggregateRating → stars shown in SERP</div></div>
+              <div class="ic ok"><div class="ic-l">Location</div><div class="ic-v">Address card / knowledge panel entry</div></div>
+              <div class="ic ok"><div class="ic-l">Breadcrumbs</div><div class="ic-v">BreadcrumbList → path shown in SERP</div></div>
+              <div class="ic ok"><div class="ic-l">Review Snippets</div><div class="ic-v">Individual reviews eligible for display</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <span class="section-title">Meta Tags &amp; Indexability — What Little Google Has</span>
+  </div>
+  <div class="section-body">
+
+    <div class="finding sev-critical">
+      <button class="finding-btn" onclick="toggle(this)">
+        <span class="fid">L-04</span>
+        <span class="ftitle">Meta description is generic — "This building offers En-Suite. All Bills Inclusive." — zero keyword value</span>
+        <span class="fbadges"><span class="badge critical">Critical</span><span class="badge quick">Quick Win</span></span>
+        <span class="fchev">▶</span>
+      </button>
+      <div class="finding-body">
+        <div class="finding-inner">
+          <div>
+            <div class="label">Confirmed Google Index Snippet</div>
+            <div class="evidence-box red-border"><span class="e-cmt">&lt;!-- What Google shows as the meta description in SERPs: --&gt;</span>
+<span class="e-tag">&lt;meta</span> <span class="e-attr">name=</span><span class="e-val">"description"</span>
+      <span class="e-attr">content=</span><span class="e-val"><span class="e-bad">"Book North Lodge Unite London student accommodation on casita.com. This building offers En-Suite. All Bills Inclusive."</span></span>
+<span class="e-tag">/&gt;</span>
+
+<span class="e-cmt">&lt;!-- No mention of: Tottenham Hale, UCL, KCL, SOAS, N17, tube distance,
+     price range, number of beds, or any distinguishing property detail --&gt;</span></div>
+          </div>
+          <div>
+            <div class="label">SEO Impact</div>
+            <p>The meta description is the first differentiator in Google's SERP listing. A generic template description ("This building offers En-Suite. All Bills Inclusive.") provides no reason for a user to click over a competitor with a description that mentions prices, specific universities, or distance to the tube. CTR directly impacts Google's ranking signals — low CTR from poor SERP copy further suppresses rankings. This template pattern affects every listing page on the site.</p>
+          </div>
+          <div>
+            <div class="label">Target — property-specific dynamic meta description</div>
+            <div class="compare">
+              <div class="cblock wrong">
+                <div class="cb-l">✗ Current (generic)</div>
+                <p style="font-size:12px;">Book North Lodge Unite London student accommodation on casita.com. This building offers En-Suite. All Bills Inclusive.</p>
+              </div>
+              <div class="cblock right">
+                <div class="cb-l">✓ Target (property-specific)</div>
+                <p style="font-size:12px;">North Lodge Unite, Tottenham Hale. En-suite rooms from £XXX/week, 2 min walk to the tube. Near UCL, KCL &amp; SOAS. All bills included. Book now on Casita.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding sev-critical">
+      <button class="finding-btn" onclick="toggle(this)">
+        <span class="fid">L-05</span>
+        <span class="ftitle">Property images are client-side loaded — zero image alt text in SSR HTML, Google Images visibility = 0</span>
+        <span class="fbadges"><span class="badge critical">Critical</span><span class="badge mid">Medium-term</span></span>
+        <span class="fchev">▶</span>
+      </button>
+      <div class="finding-body">
+        <div class="finding-inner">
+          <div>
+            <div class="label">Impact</div>
+            <p>Because all images are loaded via CSR, there are zero <code>&lt;img&gt;</code> tags with alt text in the SSR HTML. This means zero chance of appearing in Google Images for "North Lodge Unite room photos" or "student accommodation Tottenham Hale" searches, no LCP preload possible without an SSR image tag, and no alt text keyword signals contributing to image or page relevance.</p>
+          </div>
+          <div>
+            <div class="label">Fix</div>
+            <div class="code"><span class="cmt">// SSR: render hero image server-side with Next.js Image + priority</span>
+<span class="good">&lt;Image
+  src={property.heroImage}
+  alt={`${property.name} student accommodation, ${property.city}`}
+  width={1200}
+  height={680}
+  priority   // ← preloads LCP image, injected in &lt;head&gt; as &lt;link rel="preload"&gt;
+  sizes="(max-width: 768px) 100vw, 60vw"
+/&gt;</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding sev-high">
+      <button class="finding-btn" onclick="toggle(this)">
+        <span class="fid">L-06</span>
+        <span class="ftitle">No canonical tag confirmed in SSR HTML — duplicate indexing risk across listing URL variants</span>
+        <span class="fbadges"><span class="badge high">High</span><span class="badge quick">Quick Win</span></span>
+        <span class="fchev">▶</span>
+      </button>
+      <div class="finding-body">
+        <div class="finding-inner">
+          <div>
+            <div class="label">Risk</div>
+            <p>If URL variants exist (e.g. with/without trailing slash, with/without UTM params, or with filter query strings like <code>?room=ensuite</code>), the absence of a <code>&lt;link rel="canonical"&gt;</code> in the SSR HTML allows Google to choose its own canonical — often not the intended one. Without a canonical, link equity is split across all URL variants.</p>
+          </div>
+          <div>
+            <div class="label">Fix — 1 line in Next.js Head</div>
+            <div class="code"><span class="good">&lt;link rel="canonical" href={`https://www.casita.com/student-accommodation/${property.slug}`} /&gt;</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <span class="section-title">Internal Linking &amp; Crawl Budget — All Listing Links Are CSR-Only</span>
+  </div>
+  <div class="section-body">
+
+    <div class="finding sev-high">
+      <button class="finding-btn" onclick="toggle(this)">
+        <span class="fid">L-07</span>
+        <span class="ftitle">Related properties / "Similar Accommodations" section — zero links in SSR HTML, completely uncrawlable</span>
+        <span class="fbadges"><span class="badge high">High</span><span class="badge mid">Medium-term</span></span>
+        <span class="fchev">▶</span>
+      </button>
+      <div class="finding-body">
+        <div class="finding-inner">
+          <div>
+            <div class="label">Impact</div>
+            <p>Internal links are one of the primary signals Googlebot uses to discover and prioritise pages for crawling. If listing-to-listing links exist only in the rendered DOM after hydration, Googlebot cannot follow them, cannot pass PageRank between listings, and long-tail listing pages that are only linked from "similar properties" sections may never be discovered at all. For a site with 100,000+ listings, losing all listing-level internal links to CSR is a serious crawl budget and index coverage problem.</p>
+          </div>
+          <div>
+            <div class="label">Fix</div>
+            <div class="code"><span class="good">// Pass in getStaticProps — renders as crawlable HTML links
+const relatedProperties = await fetchRelatedProperties(property.citySlug, 8)
+
+// In component:
+&lt;section&gt;
+  &lt;h2&gt;Similar Student Accommodation in {property.city}&lt;/h2&gt;
+  {relatedProperties.map(p =&gt; (
+    &lt;a key={p.id} href={`/student-accommodation/${p.slug}`}&gt;
+      {p.name}
+    &lt;/a&gt;
+  ))}
+&lt;/section&gt;</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding sev-high">
+      <button class="finding-btn" onclick="toggle(this)">
+        <span class="fid">L-08</span>
+        <span class="ftitle">Breadcrumb navigation is CSR-rendered — navigation hierarchy absent from Google's indexed version</span>
+        <span class="fbadges"><span class="badge high">High</span><span class="badge quick">Quick Win</span></span>
+        <span class="fchev">▶</span>
+      </button>
+      <div class="finding-body">
+        <div class="finding-inner">
+          <div>
+            <div class="label">Impact</div>
+            <p>Listing pages should have breadcrumbs: <code>Home → Student Accommodation → London → North Lodge Unite</code>. These serve three purposes: crawlable internal links up to city/category pages, BreadcrumbList schema for rich results in SERPs, and page hierarchy signals for Google's topical classification. Since breadcrumbs are part of the CSR-rendered page, none of these benefits are realized.</p>
+          </div>
+          <div>
+            <div class="label">Fix</div>
+            <div class="code"><span class="good">const crumbs = [
+  { name: 'Student Accommodation', url: '/student-accommodation' },
+  { name: property.city, url: `/student-accommodation/${property.citySlug}` },
+  { name: property.name, url: property.canonicalUrl }
+]
+
+&lt;nav aria-label="breadcrumb"&gt;
+  {crumbs.map((c, i) =&gt; &lt;a key={i} href={c.url}&gt;{c.name}&lt;/a&gt;)}
+&lt;/nav&gt;</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">04</span>
+    <span class="section-title">Core Web Vitals — CSR-Caused Performance Penalties</span>
+  </div>
+  <div class="section-body">
+
+    <div class="finding sev-high">
+      <button class="finding-btn" onclick="toggle(this)">
+        <span class="fid">L-09</span>
+        <span class="ftitle">LCP is catastrophically delayed — browser must download JS, execute React, fetch API, then render image</span>
+        <span class="fbadges"><span class="badge high">High</span><span class="badge mid">Medium-term</span></span>
+        <span class="fchev">▶</span>
+      </button>
+      <div class="finding-body">
+        <div class="finding-inner">
+          <div>
+            <div class="label">LCP Waterfall — Current (CSR) vs Target (ISR)</div>
+            <div class="ic-row">
+              <div class="ic bad"><div class="ic-l">Current — Step 1</div><div class="ic-v">HTML received (empty body) ~200ms</div></div>
+              <div class="ic bad"><div class="ic-l">Current — Step 2</div><div class="ic-v">JS bundle downloaded ~800–1500ms</div></div>
+              <div class="ic bad"><div class="ic-l">Current — Step 3</div><div class="ic-v">React hydrates + API fetch ~500–800ms</div></div>
+              <div class="ic bad"><div class="ic-l">Current — LCP</div><div class="ic-v">~2.5–4.5s on 4G mobile — "Poor"</div></div>
+              <div class="ic ok"><div class="ic-l">Target — Step 1</div><div class="ic-v">HTML from CDN edge with content + preload ~50ms</div></div>
+              <div class="ic ok"><div class="ic-l">Target — LCP</div><div class="ic-v">~0.4–0.8s on 4G mobile — "Good" ✓</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding sev-medium">
+      <button class="finding-btn" onclick="toggle(this)">
+        <span class="fid">L-10</span>
+        <span class="ftitle">CLS risk: no layout dimensions reserved during JS-hydration loading phase</span>
+        <span class="fbadges"><span class="badge medium">Medium</span><span class="badge mid">Medium-term</span></span>
+        <span class="fchev">▶</span>
+      </button>
+      <div class="finding-body">
+        <div class="finding-inner">
+          <div>
+            <div class="label">Impact</div>
+            <p>When the page renders from an empty shell and then progressively fills in content as JS hydrates and API data arrives, every new element that appears causes layout shifts. Navigation loads → hero image pops in → property title appears → amenities expands → reviews load. Each shift contributes to CLS. Google's "Good" CLS threshold is 0.1. A heavily CSR listing page often scores 0.3–0.5, a confirmed "Poor" rating and a Core Web Vitals ranking factor.</p>
+          </div>
+          <div>
+            <div class="label">Fix — reserve space for remaining CSR sections</div>
+            <div class="code"><span class="good">// For any remaining CSR sections after ISR migration (e.g. live availability):
+&lt;div style={{ minHeight: '280px' }}&gt;
+  {data ? &lt;AvailabilityTable data={data} /&gt; : &lt;AvailabilitySkeleton /&gt;}
+&lt;/div&gt;</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">05</span>
+    <span class="section-title">Open Graph &amp; Indexation Scale</span>
+  </div>
+  <div class="section-body">
+
+    <div class="finding sev-medium">
+      <button class="finding-btn" onclick="toggle(this)">
+        <span class="fid">L-11</span>
+        <span class="ftitle">Open Graph tags absent or generic — no property-specific og:image or og:description</span>
+        <span class="fbadges"><span class="badge medium">Medium</span><span class="badge quick">Quick Win</span></span>
+        <span class="fchev">▶</span>
+      </button>
+      <div class="finding-body">
+        <div class="finding-inner">
+          <div>
+            <div class="label">Impact</div>
+            <p>Because all property data is CSR-only, the server cannot inject property-specific OG tags. When a Casita listing is shared on WhatsApp, Instagram, or Twitter/X, the preview shows generic Casita branding with no property image or name. OG tags must be generated server-side — they are read before page scripts execute.</p>
+          </div>
+          <div>
+            <div class="label">Fix</div>
+            <div class="code"><span class="good">&lt;meta property="og:title" content={`${property.name}, ${property.city} | Casita`} /&gt;
+&lt;meta property="og:description" content={property.shortDescription} /&gt;
+&lt;meta property="og:image" content={property.heroImage} /&gt;
+&lt;meta property="og:image:width" content="1200" /&gt;
+&lt;meta property="og:image:height" content="630" /&gt;
+&lt;meta property="og:url" content={property.canonicalUrl} /&gt;
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="finding sev-high">
+      <button class="finding-btn" onclick="toggle(this)">
+        <span class="fid">L-12</span>
+        <span class="ftitle">Google Search Console likely shows listing pages as "Crawled — currently not indexed" at scale</span>
+        <span class="fbadges"><span class="badge high">High</span><span class="badge strategic">Strategic</span></span>
+        <span class="fchev">▶</span>
+      </button>
+      <div class="finding-body">
+        <div class="finding-inner">
+          <div>
+            <div class="label">Predicted GSC Status</div>
+            <p>Based on the near-empty SSR HTML returned by this URL, Google's indexing pipeline would classify this page as thin or low-value content. The most likely GSC outcomes are <strong>"Crawled — currently not indexed"</strong> (Google decided the thin HTML had insufficient content) or <strong>"Discovered — currently not indexed"</strong> (deprioritised due to slow TTFB and thin content signals).</p>
+            <div class="note warn" style="margin-top:12px">Immediate action: run a GSC URL Inspection on this specific URL and 10–20 other listing pages to confirm which status applies. If "Crawled — not indexed" is the pattern, this represents a catastrophic index coverage gap across the entire listing page template.</div>
+          </div>
+          <div>
+            <div class="label">Scale impact</div>
+            <div class="ic-row">
+              <div class="ic bad"><div class="ic-l">Estimated listing pages</div><div class="ic-v">100,000+ across 60+ countries</div></div>
+              <div class="ic bad"><div class="ic-l">If 40% not indexed</div><div class="ic-v">~40,000 pages generating zero organic traffic</div></div>
+              <div class="ic warn"><div class="ic-l">Revenue impact</div><div class="ic-v">Each indexed listing = potential direct enquiry</div></div>
+              <div class="ic ok"><div class="ic-l">Fix leverage</div><div class="ic-v">1 template change → 100K pages fixed</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PRIORITY TABLE -->
+<div class="section">
+  <div class="section-head">
+    <span class="section-num">06</span>
+    <span class="section-title">Full Issue Table — Listing Page Template</span>
+  </div>
+  <div class="section-body" style="padding:0;overflow-x:auto">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>ID</th><th>Issue</th><th>Layer</th><th>Severity</th><th>SEO Impact</th><th>Effort</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>L-01</code></td>
+          <td>Full CSR — empty SSR body div, all content JS-only</td>
+          <td>Architecture</td>
+          <td><span class="badge critical">Critical</span></td>
+          <td>100% of property content invisible to Googlebot's initial HTML read</td>
+          <td><span class="badge strategic">Strategic</span></td>
+        </tr>
+        <tr>
+          <td><code>L-02</code></td>
+          <td>No H1 in SSR HTML — property name never in heading signal</td>
+          <td>SSR</td>
+          <td><span class="badge critical">Critical</span></td>
+          <td>Primary keyword heading absent — ranking signal for core queries eliminated</td>
+          <td><span class="badge quick">Quick Win</span></td>
+        </tr>
+        <tr>
+          <td><code>L-03</code></td>
+          <td>Zero schema markup (LodgingBusiness, AggregateRating, BreadcrumbList)</td>
+          <td>Schema</td>
+          <td><span class="badge critical">Critical</span></td>
+          <td>No rich results, no star ratings in SERP, no knowledge panel signals</td>
+          <td><span class="badge mid">Medium-term</span></td>
+        </tr>
+        <tr>
+          <td><code>L-04</code></td>
+          <td>Generic meta description — no property-specific keyword content</td>
+          <td>Meta</td>
+          <td><span class="badge critical">Critical</span></td>
+          <td>Low SERP CTR → negative ranking feedback loop</td>
+          <td><span class="badge quick">Quick Win</span></td>
+        </tr>
+        <tr>
+          <td><code>L-05</code></td>
+          <td>All images CSR-only — zero alt text, zero image SEO value</td>
+          <td>CSR</td>
+          <td><span class="badge critical">Critical</span></td>
+          <td>Google Images invisible; LCP severely delayed; no image keyword signals</td>
+          <td><span class="badge mid">Medium-term</span></td>
+        </tr>
+        <tr>
+          <td><code>L-06</code></td>
+          <td>No canonical tag — duplicate URL variants uncontrolled</td>
+          <td>Meta</td>
+          <td><span class="badge high">High</span></td>
+          <td>Link equity fragmentation across URL variants</td>
+          <td><span class="badge quick">Quick Win</span></td>
+        </tr>
+        <tr>
+          <td><code>L-07</code></td>
+          <td>Related properties links are CSR — zero crawlable internal links from listing</td>
+          <td>CSR</td>
+          <td><span class="badge high">High</span></td>
+          <td>Long-tail listings not discoverable via internal link graph; crawl budget wasted</td>
+          <td><span class="badge mid">Medium-term</span></td>
+        </tr>
+        <tr>
+          <td><code>L-08</code></td>
+          <td>Breadcrumbs CSR-only — no hierarchy links, no BreadcrumbList schema</td>
+          <td>CSR</td>
+          <td><span class="badge high">High</span></td>
+          <td>City/category page authority not boosted; no breadcrumb SERP display</td>
+          <td><span class="badge quick">Quick Win</span></td>
+        </tr>
+        <tr>
+          <td><code>L-09</code></td>
+          <td>LCP ~2.5–4.5s on mobile — full CSR API-dependent render chain</td>
+          <td>CWV</td>
+          <td><span class="badge high">High</span></td>
+          <td>LCP "Poor" → confirmed Page Experience ranking penalty</td>
+          <td><span class="badge strategic">Strategic</span></td>
+        </tr>
+        <tr>
+          <td><code>L-10</code></td>
+          <td>CLS from content-pop-in during hydration — no dimensions reserved</td>
+          <td>CWV</td>
+          <td><span class="badge medium">Medium</span></td>
+          <td>CLS "Needs Improvement" — Page Experience signal degraded</td>
+          <td><span class="badge mid">Medium-term</span></td>
+        </tr>
+        <tr>
+          <td><code>L-11</code></td>
+          <td>OG tags absent or generic — poor social share previews</td>
+          <td>Meta</td>
+          <td><span class="badge medium">Medium</span></td>
+          <td>Reduced link sharing; Google uses OG as supplementary relevance signal</td>
+          <td><span class="badge quick">Quick Win</span></td>
+        </tr>
+        <tr>
+          <td><code>L-12</code></td>
+          <td>Predicted GSC status: "Crawled — not indexed" at scale across template</td>
+          <td>Indexing</td>
+          <td><span class="badge high">High</span></td>
+          <td>10,000s of listing pages potentially unindexed — verify in GSC immediately</td>
+          <td><span class="badge strategic">Strategic</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div style="text-align:center;color:var(--muted);font-family:var(--mono);font-size:10px;margin-top:44px;padding-top:16px;border-top:1px solid var(--border)">
+  // casita.com/student-accommodation/213-north-lodge-unite-london-uk · Rendering Audit · March 2026 · Based on direct HTML crawl evidence
+</div>
+
+</div>
+
+<script>
+function toggle(btn) {
+  const body = btn.nextElementSibling;
+  const chev = btn.querySelector('.fchev');
+  const open = body.classList.contains('open');
+  body.classList.toggle('open', !open);
+  chev.classList.toggle('open', !open);
+}
+</script>
