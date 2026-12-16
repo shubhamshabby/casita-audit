@@ -12,11 +12,11 @@ Each finding is marked **Verified** (directly observed) or **Inferred** (a likel
 | # | Issue | Pages | Severity |
 |---|---|---|---|
 | 1 | Arabic property pages show the wrong or old property name and are mostly untranslated, yet hreflang points to them | Property, Arabic | P0 |
-| 2 | Listing pagination can't be crawled, and the London sitemap lists 228 property URLs against 809 listings | City / listing | P0 |
+| 2 | ~~Listings missing from Google~~ **Revised:** the gap is explained by deliberate `noindex` on non-PBSA listings. What's left is weak internal linking to deep PBSA pages, because pagination is JavaScript-only | City / listing | P2 |
 | 3 | Filtered and paginated URLs send conflicting signals: `index,follow` with a canonical to the base page, and hreflang/og:url pointing at the parameter URL | #6 | P0 |
 | 4 | The `/student-accommodation` directory ships 5.2 MB of HTML (5.05 MB of it is `__NEXT_DATA__`), and its title and meta description are weak duplicates | #2 | P1 |
 | 5 | Title and meta description contradict the page: "750+ rooms from £130/wk" against an on-page "809 properties, from £87.50/week" | #4, #6 | P1 |
-| 6 | Property pages have no property structured data at all (no BreadcrumbList, Offer or LodgingBusiness) | #7, #8 | P1 |
+| 6 | **Revised:** structured data exists but is injected by client-side JavaScript only (not in the server HTML), and the sold-out property's main entity has no `Offer` | #4, #7, #8 | P2 |
 | 7 | Sold-out properties: the price slot reads "FROM Sold Out Per Week", the meta description still says "Book…", and the property ranks #4 in a "price: low" results list | #8, #6 | P1 |
 
 ---
@@ -30,13 +30,16 @@ Each finding is marked **Verified** (directly observed) or **Inferred** (a likel
 - **Impact:** Arabic users see the wrong property name, a trust and legal risk on a booking site. Google may also treat the pages as low-quality near-duplicates.
 - **Fix:** Sync building names into the translation table from the source of truth, re-syncing on every rename. Emit `hreflang="ar"` only when a translation is complete; otherwise leave the alternate out (and noindex the `/ar` URL, or redirect it). Run a bulk check across all `/ar/` property titles against their English names.
 
-### 2. Most listings are only reachable through JavaScript (Verified data; Inferred indexing impact)
-- The London page data reports `total_count: 809`, `last_page: 68`, 12 per page.
-- The server HTML contains **no `<a href="…?page=N">` links**: pagination is a JavaScript control, and only about 34 property URLs are linked from the page.
-- `/sitemap/uk/london` lists **228** property URLs and has no `<lastmod>`. Provider counts in the page data: Student Accommodation 228, Private Let 100, Co-Living 131, Homestays 350.
-- **Impact:** Unless the remaining ~580 listings are deliberately non-indexable, Google has no crawl path to them other than "similar properties" blocks. Deep pages are likely to be "Discovered – currently not indexed" or orphaned.
-- **Fix:** Render real `<a href="/student-accommodation/uk/london?page=2">` links (the JavaScript can still intercept them). Put every indexable property in the sitemaps with an accurate `<lastmod>`. Decide explicitly which provider types should be indexable, and apply noindex to the rest.
-- **Verify in GSC:** Pages report → filter `/student-accommodation/\d+-` → count indexed URLs against the 809 London listings.
+### 2. ~~Most listings are only reachable through JavaScript~~ REVISED: largely explained, now P2
+**Update after a follow-up check (16 Dec 2026):** the client confirmed that Private Let listings are deliberately `noindex`. A follow-up check found the same applies to the other non-student-accommodation types:
+- All **228** London sitemap URLs are Student Accommodation (PBSA) pages, all `index,follow`, all 200. That matches the PBSA count exactly.
+- A sample of **66** non-PBSA London listings, taken from results pages 20–69 (47 Homestays, 8 Co-Living, 11 Private Let), were **all `noindex,nofollow`** and **none were in the sitemap**.
+- So the indexable London inventory (~228) is fully covered by the sitemap, and the earlier "~580 missing" concern is withdrawn.
+
+**What remains (P2):**
+- Pagination is still JavaScript-only, so most PBSA pages get internal links only from the sitemap and from "similar properties" blocks. That is weak internal linking. Render `<a href="?page=N">` links anyway.
+- Homestays and Co-Living are also `noindex`. Confirm that is intentional, not just Private Let: "co-living London" is a searchable market.
+- Data inconsistency: the listing JSON has `no_index: false` for these buildings, yet the pages output `noindex`. Keep one source of truth.
 
 ### 3. Faceted and paginated URLs give contradictory signals (Verified)
 URL #6 (`?page=2&room-types=studio&sort=low&prices=0-250`):
@@ -70,11 +73,15 @@ URL #6 (`?page=2&room-types=studio&sort=low&prices=0-250`):
 - **Impact:** Inconsistent claims hurt click-through and trust; if Google judges the title inaccurate, it may rewrite it.
 - **Fix:** Generate these numbers from the same data as the on-page stats (round down, e.g. "800+ properties from £87/wk"), or remove them from the title.
 
-### 6. Property pages have no property structured data (Verified)
-- Property pages carry only a sitewide `Organization`/`RealEstateAgent` + `WebSite` + `SiteNavigationElement` block. There is **no `BreadcrumbList`** even though breadcrumbs are visible, and no `LodgingBusiness`/`Accommodation`/`Product` + `Offer` (price, currency, availability).
-- City pages also lack `BreadcrumbList`, although the directory page has one. The implementation is inconsistent.
-- **Caution:** The visible rating ("3.8 (523)") appears to come from Google reviews (`last_google_review_date` in the page data). Google's guidelines don't allow marking up third-party reviews as `AggregateRating`, so **don't** add it from that source.
-- **Fix:** Add `BreadcrumbList` to all city, country and property templates. On property pages, add a property entity with `address`, `geo`, `image`, and `Offer`/`AggregateOffer` (`lowPrice`, `priceCurrency`, `availability` set to `InStock` or `SoldOut`). FAQ rich results are now limited to authoritative government and health sites, so FAQPage markup is low priority.
+### 6. Structured data is added by JavaScript only (REVISED: corrected from "missing")
+**Correction:** The first pass checked only the server HTML, and wrongly reported that property and city pages have no property schema. After JavaScript runs, the rendered page **does** contain a rich JSON-LD graph:
+- **City page:** `CollectionPage`, `BreadcrumbList`, `ItemList` of `Apartment/Product` with `AggregateOffer`, `CollegeOrUniversity`, `FAQPage`.
+- **Property page:** `WebPage`, `BreadcrumbList`, `RealEstateListing`, `ApartmentComplex/Product` with address and geo, `Room/Product` + `Offer` (`InStock`/`OutOfStock`), `FAQPage`. No `AggregateRating` (correct, since the ratings come from Google reviews).
+
+**Remaining issues (P2):**
+- It's **client-side only**. Google can read JavaScript-injected JSON-LD, but only after rendering, which is slower and less reliable. Other crawlers and AI bots often don't run JavaScript. Move the JSON-LD into the server-rendered HTML.
+- **Sold-out property** (London Bridge Residence): the main `ApartmentComplex/Product` has **no `offers`** at all; the only `InStock` offers belong to the "similar properties" list. A `Product` with no offers, review or rating will likely show as invalid in Search Console's Product / Merchant listings reports. Give it an `Offer` with `availability: SoldOut` (or don't type it as `Product`).
+- Validate one city URL and one property URL in Google's Rich Results Test, and check the Enhancements reports in Search Console.
 
 ### 7. Sold-out property UX and signals (Verified)
 - The price block renders "**FROM / Sold Out / Per Week**" (screenshot confirmed).
@@ -117,7 +124,7 @@ URL #6 (`?page=2&room-types=studio&sort=low&prices=0-250`):
 ---
 
 ## Limitations and what to verify next
-- **Sample size:** 10 URLs plus targeted probes. Template-level issues (1, 3, 5, 6, 7) almost certainly repeat site-wide; confirm with a full crawl (Screaming Frog / Sitebulb with JS rendering).
+- **Sample size:** 10 URLs plus targeted probes. Template-level issues (1, 3, 5, 7) almost certainly repeat site-wide; confirm with a full crawl (Screaming Frog / Sitebulb with JS rendering).
 - **No field data:** The PageSpeed Insights API quota was exhausted, so there is no CrUX data. Lab timings came from an unthrottled data-centre connection, with GTM and Cloudflare Insights **blocked**, so real mobile performance will be **worse** than reported here. Check CrUX / Search Console's Core Web Vitals report.
-- **No Search Console access:** Indexing impacts in issues 2 and 3 are inferred. Verify with GSC's Pages report and URL Inspection on a deep listing page and on `?page=2`.
+- **No Search Console access:** Indexing impacts in issue 3 are inferred. Verify with GSC's Pages report and URL Inspection on a deep listing page and on `?page=2`.
 - Snapshot of a single day. Prices and availability change.
