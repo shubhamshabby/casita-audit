@@ -123,6 +123,77 @@ URL #6 (`?page=2&room-types=studio&sort=low&prices=0-250`):
 
 ---
 
+# Part 2: Site-wide crawl (beyond the 10 URLs)
+
+**Method:** downloaded all **296 sitemaps** (6,314 URLs). Crawled a stratified sample of **695 URLs**: 160 blog, 80 news, 150 property, 80 university, 120 city, 40 country, 40 other, and all 25 static pages. Then checked **1,500 internal links** found on those pages. Percentages below are from the samples and should be confirmed with a full crawl.
+
+## Site-wide summary
+
+| # | Issue | Scale | Severity |
+|---|---|---|---|
+| S1 | Indexable city and country pages where every listing is `noindex`: thin, "empty shop" pages | 44 countries with empty property sitemaps (43 are indexable and listed in `sitemap-countries`) | P1 |
+| S2 | Broken internal links to removed properties | 52 of 1,500 sampled links (3.5%) return 404 | P1 |
+| S3 | Fake "last modified" dates on every article | All 70 sampled blog/news posts: `dateModified`/`updated_at` = **15 Sep 2026, 12:09–12:17** | P1 |
+| S4 | Blog posts competing with city pages for the same keywords | 204 accommodation-type blogs; London 17, Manchester 17, Sheffield 12, Leicester 11… | P1 |
+| S5 | Sitemap hygiene | 44 empty sitemaps; 0 `lastmod`; 15 duplicate entries; 21 non-encoded non-ASCII URLs; `noindex` pages listed | P2 |
+| S6 | No author or E-E-A-T signals on articles; news has no Article schema | 0/70 articles have an author; news 0/30 Article schema | P2 |
+| S7 | Key static pages are empty without JavaScript, and some have no H1 | `/faqs` 55 words in server HTML (328 rendered) and no H1 even when rendered; `/how-it-works` 56 → 167 | P2 |
+| S8 | Outdated evergreen content | e.g. "UCAS Clearing 2021", "UK University Entry in January 2019", "London Cost of Living 2025" | P2 |
+| S9 | Inconsistent room counts | Japan page: "Tokyo – Find 127+ rooms"; the Tokyo page data has 39 listings | P2 |
+| S10 | Redirecting internal links | 11 of 1,500 (0.7%), including city pages linking to blogs that 301 back to **the same city page** | P3 |
+| S11 | Duplicate titles and descriptions on US listings | e.g. 3 different properties titled "Private Room in Shared 4 bed/3 bath home at The Maison on Edgecombe…" | P3 |
+| S12 | Mixed URL case | 15 blog URLs with capitals (`/blog/Should-You-shift-majors`). The lowercase version 404s, while `/Student-Accommodation/...` 301s to lowercase. Inconsistent rules | P3 |
+
+## Details
+
+### S1. "Empty shop" city and country pages (P1, Verified)
+- 44 per-country property sitemaps contain **0 URLs** (India, Japan, Brazil, China, Switzerland, Sweden, Mexico, and others).
+- 43 of those country pages are still `index, follow` and listed in `/sitemap-countries`. India is the only one set to `noindex`.
+- Their city pages are also `index, follow`, but every property listed on them is `noindex,nofollow` (Homestays or Private Let). Checked: Tokyo (39 homestays), Geneva (95 private lets), Bratislava (2 homestays).
+- Several country pages are template-thin: Slovakia, Slovenia, Luxembourg, Cyprus, Nepal, Egypt and Israel have 105–193 words; Slovakia's meta description is "Find the best student accommodation Slovakia".
+- **Why it matters:** Google sees hundreds of pages promising "student accommodation in X" that can't deliver a single indexable option. These are classic thin or doorway-like pages, and they can drag down how Google rates the whole site.
+- **Fix:** Apply one rule: a country or city page is indexable only if it has at least N indexable listings (or real unique content). Otherwise `noindex,follow`, or remove it from navigation and sitemaps. Then decide whether homestay and private-let pages should stay `noindex`; if those markets matter, make the listings indexable instead.
+
+### S2. Broken internal links (P1, Verified)
+- 52 of 1,500 sampled internal links (3.5%) return **404**, almost all to removed properties. Examples:
+  - `/student-accommodation/182950-nortons-student-living-edinburgh-uk`, linked from 4 pages including `/blog/student-studio-room-edinburgh-sge`
+  - `/student-accommodation/111923-gillows-lancaster-uk`, linked from `/student-accommodation/uk/lancaster`
+  - `/student-accommodation/243829-racines-refuge-boston-usa`, linked from `/student-accommodation/usa/boston`
+- Extrapolated to the 6,098 unique internal links seen, that's roughly 200 broken links, **Inferred**.
+- **Fix:** When a property is removed, 301 its URL to the city page (or the closest replacement) rather than returning 404, and strip dead links from the CMS (blog body links are hard-coded). Run a monthly broken-link crawl.
+
+### S3. Auto-bumped "last modified" dates (P1, Verified)
+- Every sampled post shows `dateModified` (and the `updated_at` field) on **15 Sep 2026 between 12:09 and 12:17**, including posts published in 2017–2021. This pattern is consistent with a bulk database update, not real editorial changes.
+- Google explicitly warns against changing dates without substantive content changes; it can stop trusting the site's dates altogether.
+- **Fix:** Drive `dateModified` from a dedicated "content last edited" field, not the database row's `updated_at`.
+
+### S4. Keyword cannibalisation between the blog and city pages (P1, Inferred; verify in GSC)
+- 204 blog posts target "student accommodation/housing in <place>" queries that the city pages are built to rank for (London 17 posts, Manchester 17, Sheffield 12, Leicester 11, Birmingham 10).
+- 93 blog slugs end in `-sge` (e.g. `/blog/student-studio-room-edinburgh-sge`), which suggests a batch of programmatic or AI-assisted posts.
+- Casita has already started consolidating (e.g. `/blog/private-student-accommodation-leeds-sge` 301s to the Leeds city page), but the city pages still link to these redirected URLs.
+- **Fix:** In GSC, for each city query, check which URLs swap rankings. Merge the overlapping posts into the city page (301), or give them a clearly different intent (e.g. "how to choose" guides) that link to the city page.
+
+### S5. Sitemap hygiene (P2, Verified)
+- 44 empty `<urlset>` sitemaps are still listed in `/sitemap-index`.
+- **No `<lastmod>`** in any of the 296 sitemaps.
+- 15 duplicate URLs (e.g. `/student-accommodation/uk/stoke-on-trent` appears twice).
+- 21 URLs with raw non-ASCII characters (`/germany/münster`, `/italy/rome/libera-università-…`). Sitemaps must percent-encode them, and the pages' own canonicals already use the encoded form (`universit%C3%A9…`), so sitemap and canonical don't match.
+- `noindex` pages listed in sitemaps: `/services`, `/request-call`, `/contract-renewal`, `/new-marketing-landing`, `/student-accommodation/usa/corvallis`, a Bruges university page (6 of 695 sampled).
+- Internal or test-looking pages are in the sitemap: `/marketing-landing`, `/new-marketing-landing`, `/agoda`, bank partner pages (`ICIC Bank`, `AXIS Bank`).
+
+### S6. Weak E-E-A-T on articles (P2, Verified)
+- 0 of 70 sampled articles name an author, in schema or in the page data. News posts have no `Article`/`NewsArticle` schema in the server HTML at all (0/30); blog posts have it (40/40), but without an author.
+- **Fix:** Add real author bylines with short bios (accommodation experts, editors), and `author` plus `publisher` in the schema. Add `NewsArticle` to news posts.
+
+### S7. Static pages that need JavaScript (P2, Verified)
+- `/faqs` serves 55 words and no H1 in its server HTML; once rendered it has 328 words but **still no H1**. `/how-it-works` goes from 56 to 167 words, and `/become-partner` from 55 to 941. Google can render these, but slower and less reliably, and many AI crawlers don't render at all.
+- **Fix:** Server-render this content, and add an H1 to `/faqs`.
+
+### S8–S12
+See the table above. For each: update or redirect dated posts (S8); compute room counts from the same query everywhere (S9); update internal links to point at the final URLs (S10); make templated US listing titles unique, e.g. add the street or building ID (S11); pick one case rule, so 301 every mixed-case URL to lowercase including the blog (S12).
+
+---
+
 ## Limitations and what to verify next
 - **Sample size:** 10 URLs plus targeted probes. Template-level issues (1, 3, 5, 7) almost certainly repeat site-wide; confirm with a full crawl (Screaming Frog / Sitebulb with JS rendering).
 - **No field data:** The PageSpeed Insights API quota was exhausted, so there is no CrUX data. Lab timings came from an unthrottled data-centre connection, with GTM and Cloudflare Insights **blocked**, so real mobile performance will be **worse** than reported here. Check CrUX / Search Console's Core Web Vitals report.
